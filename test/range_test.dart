@@ -197,6 +197,17 @@ void main() {
     test('step downwards', () {
       expect(6.rangeTo(3).step(2).toList(), [6, 4]);
     });
+    test('step downwards when endInclusive is not reachable', () {
+      // The step overshoots the requested end (5), so the last reachable
+      // value is 6. endInclusive/last must report the actual last element,
+      // mirroring the upwards behaviour (5.rangeTo(10).step(2) ends at 9).
+      final range = 10.rangeTo(5).step(2);
+      expect(range.toList(), [10, 8, 6]);
+      expect(range.last, 6);
+      expect(range.endInclusive, 6);
+      expect(range.contains(range.endInclusive), isTrue);
+      expect(20.rangeTo(5).step(4).last, 8); // [20, 16, 12, 8]
+    });
     test('step must be positive', () {
       expect(() => 1.rangeTo(10).step(0), throwsA(isA<RangeError>()));
       expect(() => 1.rangeTo(10).step(-2), throwsA(isA<RangeError>()));
