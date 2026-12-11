@@ -207,10 +207,13 @@ int _getProgressionLastElement(int start, int end, int step) {
   if (step <= 0) {
     throw RangeError.range(step, 1, null);
   }
-  if (start >= end) {
+  if (start < end) {
+    return end - _differenceModulo(end, start, step);
+  } else if (start > end) {
+    return end + _differenceModulo(start, end, step);
+  } else {
     return end;
   }
-  return end - _differenceModulo(end, start, step);
 }
 
 // (a - b) mod c
